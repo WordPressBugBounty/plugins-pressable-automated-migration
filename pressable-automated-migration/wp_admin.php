@@ -47,7 +47,8 @@ class PBLWPAdmin {
 		if (!is_array($brand) || (!array_key_exists('hide', $brand) && !array_key_exists('hide_from_menu', $brand))) {
 			$bname = $this->bvinfo->getBrandName();
 			$icon = $this->bvinfo->getBrandIcon();
-			add_menu_page($bname, $bname, 'manage_options', $this->bvinfo->plugname,
+			$required_capability = is_multisite() ? 'manage_network_options' : 'manage_options';
+			add_menu_page($bname, $bname, $required_capability, $this->bvinfo->plugname,
 					array($this, 'adminPage'), plugins_url($icon,  __FILE__ ));
 		}
 	}
